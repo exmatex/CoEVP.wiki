@@ -74,3 +74,11 @@ Scaled query average = 0.780871, max = 4.68305
 Scaled value average = 1.24271e+08, max = 1.31932e+14
 Total time: 1043.4309 secs
 ```
+
+---
+
+In related testing, using the latest ( 709f5d9874101da12ebe62dd6fc9581c7043e30a ) revision and all running without MPI
+
+For Flann, non-global (-f -s) ran for 515 steps. Global (-f -g -s -r) segfaulted after step 121
+
+For m-tree, non-global (-s) ran for 526 steps. Global (-s -r -g), it slows down drastically around the same point (post step 120). I am still waiting for results, testing during the refactoring to SingletonDB as well as previous partial results with more recent builds suggest this will run for an unacceptable amount of time and may yield incorrect (different number of timesteps) results.
