@@ -2,11 +2,12 @@ Some initial performance numbers (move this section elsewhere later).
 
 Darwin, bigmem nodes, 1/6/2016:
 
-Serial (no MPI)
+Serial (no MPI, no global)
 - brute force: 20.2998 secs
 - mtree sampling: 820.9340 secs
+- flann sampling: 1043.4309 secs
 
-Parallel (MPI):
+Parallel (MPI, no global):
 - brute (1 node, 1 core): 20.7532 secs
 - brute (2 nodes, 1 core each): 11.0950 secs
 - brute (4 nodes, 1 core each): 6.2169 secs
@@ -18,6 +19,7 @@ Parallel (MPI):
 - mtree (1 node, 4 cores): 304.5630 secs
 - mtree (1 node, 8 cores): 196.8076 secs
 - mtree (1 node, 16 cores): 109.3888 secs
+- flann (4 nodes, 1 core each): 367.2816 secs
 
 Commands to run with MPI on Darwin:
 
@@ -57,4 +59,18 @@ Scaled value average = 1.22014e+09, max = 1.17537e+15
 Scaled query average = 1.1662, max = 1.6102
 Scaled value average = 174.664, max = 19471.3
 Total time: 292.9982 secs
+```
+
+Output with non-global FLANN run on one core:
+
+```
+Using adaptive sampling...
+Using FLANN library...
+   flann_n_trees: 1
+   flann_n_checks: 20
+Number of Kriging models: 218 (average), 4 (min), 797 (max)
+Number of (query,value) pairs: 444 (average), 16 (min), 1108 (max)
+Scaled query average = 0.780871, max = 4.68305
+Scaled value average = 1.24271e+08, max = 1.31932e+14
+Total time: 1043.4309 secs
 ```
